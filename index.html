@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cedar Bakery — Community 3, Tema</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFAF3;
+    --gold: #C8922A;
+    --gold-light: #E5B96A;
+    --brown: #4A2C0A;
+    --brown-mid: #7A4A1A;
+    --brown-light: #A0672A;
+    --text: #2E1A05;
+    --blue: #1A5A8A;
+    --blue-light: #4A8AB5;
+    --blue-pale: #D6EAF8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(253, 246, 236, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,146,42,0.18);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--brown);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--brown-mid);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,146,42,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(122,74,26,0.08) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--brown);
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--brown-light);
+    margin-top: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem auto;
+    width: min(400px, 80%);
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+  }
+  .hero-divider-icon { color: var(--gold); font-size: 1.2rem; }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .btn {
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--brown);
+    color: var(--cream);
+    border: 2px solid var(--brown);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+  .btn-outline {
+    background: transparent;
+    color: var(--brown);
+    border: 2px solid var(--brown);
+  }
+  .btn-outline:hover { background: var(--brown); color: var(--cream); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--brown-light);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--brown);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--brown);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .about::before {
+    content: 'CEDAR';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 18vw, 16rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .about-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about .section-label { color: var(--gold-light); }
+  .about .section-title { color: var(--cream); }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(253,246,236,0.8);
+    font-weight: 300;
+    margin-top: 1.5rem;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .stat-box {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(200,146,42,0.3);
+    border-radius: 8px;
+    position: relative;
+  }
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: rgba(200,146,42,0.05);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(253,246,236,0.6);
+    margin-top: 0.5rem;
+  }
+
+  /* ── BREADS ── */
+  .breads {
+    background: var(--warm-white);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .breads-header { text-align: center; margin-bottom: 3.5rem; }
+  .breads-header .section-title { margin-bottom: 0.8rem; }
+  .breads-header p {
+    color: var(--brown-light);
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  .bread-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .bread-card {
+    background: var(--cream);
+    border: 1px solid rgba(200,146,42,0.15);
+    border-radius: 12px;
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .bread-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .bread-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(74,44,10,0.12);
+    border-color: rgba(200,146,42,0.4);
+  }
+  .bread-card:hover::after { transform: scaleX(1); }
+
+  .bread-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .bread-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+  }
+  .bread-desc {
+    font-size: 0.9rem;
+    color: var(--brown-light);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .bread-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,146,42,0.4);
+    padding: 0.25rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 700;
+  }
+
+  /* ── WATER SECTION ── */
+  .water-section {
+    background: linear-gradient(135deg, var(--blue) 0%, #0D3D63 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .water-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(74,138,181,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* Water wave animation */
+  .water-section::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: -10%;
+    width: 120%;
+    height: 80px;
+    background: var(--cream);
+    border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  }
+  .water-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .water-section .section-label { color: rgba(255,255,255,0.6); }
+  .water-section .section-title { color: white; }
+  .water-section .section-title em { color: #7EC8E3; }
+  .water-text {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-top: 1.2rem;
+  }
+  .water-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .water-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 1.5rem 1.8rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: background 0.25s, transform 0.25s;
+  }
+  .water-card:hover {
+    background: rgba(255,255,255,0.13);
+    transform: translateX(6px);
+  }
+  .water-card-icon { font-size: 2.2rem; flex-shrink: 0; }
+  .water-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .water-card-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+
+  /* ── LOCATION ── */
+  .location {
+    background: var(--cream);
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+  .location-inner { max-width: 700px; margin: 0 auto; }
+  .location-box {
+    margin-top: 2.5rem;
+    background: var(--brown);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .location-box::before {
+    content: '📍';
+    position: absolute;
+    font-size: 12rem;
+    top: -2rem;
+    right: -1rem;
+    opacity: 0.05;
+    line-height: 1;
+  }
+  .location-address {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+  .location-detail {
+    font-size: 0.95rem;
+    color: rgba(253,246,236,0.7);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .location-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .chip {
+    padding: 0.5rem 1.3rem;
+    border: 1px solid rgba(200,146,42,0.5);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A0D03;
+    color: rgba(253,246,236,0.5);
+    text-align: center;
+    padding: 3rem 2rem 4rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.5;
+  }
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+    opacity: 0.4;
+  }
+  footer p { font-size: 0.82rem; line-height: 1.8; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--warm-white);
+    padding: 6rem 2rem;
+  }
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .contact-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .contact-header p {
+    color: var(--brown-light);
+    font-size: 1rem;
+    font-weight: 300;
+    margin-top: 0.8rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .contact-card {
+    background: var(--cream);
+    border: 1px solid rgba(200,146,42,0.18);
+    border-radius: 14px;
+    padding: 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(74,44,10,0.1);
+    border-color: rgba(200,146,42,0.4);
+  }
+  .contact-card-label {
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .contact-card-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(200,146,42,0.25);
+  }
+  .contact-numbers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.22s;
+  }
+  .contact-link:hover {
+    background: rgba(200,146,42,0.08);
+    border-color: rgba(200,146,42,0.3);
+    color: var(--gold);
+  }
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(200,146,42,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.22s;
+  }
+  .contact-link:hover .contact-link-icon {
+    background: rgba(200,146,42,0.25);
+  }
+  .contact-email-card { grid-column: span 2; }
+  .contact-email-link {
+    font-size: 1.1rem;
+  }
+  @media (max-width: 600px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-email-card { grid-column: span 1; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .water-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-stats { gap: 1rem; }
+    .hero h1 { font-size: clamp(2.8rem, 12vw, 5rem); }
+  }
+  @media (max-width: 480px) {
+    .bread-grid { grid-template-columns: 1fr; }
+    .location-box { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cedar <span>Bakery</span></div>
+  <ul class="nav-links">
+    <li><a href="#breads">Our Breads</a></li>
+    <li><a href="#water">Water</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Fresh Baked Daily ✦</div>
+  <h1>Cedar<em>Bakery</em></h1>
+  <p class="hero-sub">Handcrafted breads &amp; refreshing water · Community 3, Tema</p>
+  <div class="hero-divider">
+    <div class="hero-divider-icon">🌾</div>
+  </div>
+  <div class="hero-cta">
+    <a href="#breads" class="btn btn-primary">Explore Our Breads</a>
+    <a href="#location" class="btn btn-outline">Find Us</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Baked with Love,<br><em>Served with Pride</em></h2>
+      <p class="about-text">
+        Nestled in the heart of Community 3, Tema, Cedar Bakery has been a cherished neighbourhood institution. Every loaf and roll is crafted fresh each day using quality ingredients — because we believe great bread is the foundation of a great day. Our store also keeps you hydrated with pure sachet and bottled water, so everything you need is right here under one roof.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <span class="stat-num">6</span>
+        <div class="stat-label">Bread Varieties</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">2</span>
+        <div class="stat-label">Water Options</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">1</span>
+        <div class="stat-label">Family Bakery</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">∞</span>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREADS -->
+<div id="breads" style="background: var(--warm-white);">
+<div class="breads">
+  <div class="breads-header reveal">
+    <p class="section-label">From the Oven</p>
+    <h2 class="section-title">Our <em>Fresh Breads</em></h2>
+    <p>Baked with wholesome ingredients, every single day</p>
+  </div>
+  <div class="bread-grid">
+    <div class="bread-card reveal">
+      <span class="bread-icon">🍞</span>
+      <div class="bread-name">Tea Bread</div>
+      <p class="bread-desc">Soft, slightly sweet, and perfectly sliced — the classic companion to your morning tea or evening cocoa.</p>
+      <span class="bread-tag">Bestseller</span>
+    </div>
+    <div class="bread-card reveal">
+      <span class="bread-icon">🥐</span>
+      <div class="bread-name">Sugar Bread Rolls</div>
+      <p class="bread-desc">Pillowy rolls dusted with a gentle sweetness, ideal for breakfast or as a snack any time of day.</p>
+      <span class="bread-tag">Sweet</span>
+    </div>
+    <div class="bread-card reveal">
+      <span class="bread-icon">🥖</span>
+      <div class="bread-name">Wheat Bread Rolls</div>
+      <p class="bread-desc">Hearty, wholesome rolls crafted from quality wheat flour — nutritious and deliciously filling.</p>
+      <span class="bread-tag">Wholesome</span>
+    </div>
+    <div class="bread-card reveal">
+      <span class="bread-icon">🧈</span>
+      <div class="bread-name">Butter Bread</div>
+      <p class="bread-desc">Rich and tender with a golden crust, this butter bread melts in your mouth with every bite.</p>
+      <span class="bread-tag">Rich &amp; Tender</span>
+    </div>
+    <div class="bread-card reveal">
+      <span class="bread-icon">🍯</span>
+      <div class="bread-name">Sugar Bread</div>
+      <p class="bread-desc">A sweet, soft loaf perfect for those who love a touch of sweetness — great on its own or with a spread.</p>
+      <span class="bread-tag">Sweet</span>
+    </div>
+    <div class="bread-card reveal">
+      <span class="bread-icon">🌾</span>
+      <div class="bread-name">Wheat Bread Loaf</div>
+      <p class="bread-desc">A full, flavourful wheat loaf that's perfect for sandwiches, toast, or alongside your favourite meal.</p>
+      <span class="bread-tag">Wholesome</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WATER SECTION -->
+<section class="water-section" id="water">
+  <div class="water-inner">
+    <div class="reveal">
+      <p class="section-label">Stay Refreshed</p>
+      <h2 class="section-title">Pure &amp; Clean<br><em>Water</em></h2>
+      <p class="water-text">
+        Alongside our freshly baked goods, we offer clean, safe drinking water in two convenient formats. Whether you need a quick sip on the go or water for the whole family, we've got you covered — all in one stop.
+      </p>
+    </div>
+    <div class="water-cards reveal">
+      <div class="water-card">
+        <div class="water-card-icon">💧</div>
+        <div>
+          <div class="water-card-name">Sachet Water Bags</div>
+          <p class="water-card-desc">Affordable, chilled, and ready to go. The everyday hydration choice — perfect for any occasion.</p>
+        </div>
+      </div>
+      <div class="water-card">
+        <div class="water-card-icon">🫙</div>
+        <div>
+          <div class="water-card-name">Bottle Water Packs</div>
+          <p class="water-card-desc">Refreshing bottled water available in packs, ideal for the home, office, or on the move.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="location-inner">
+    <div class="reveal">
+      <p class="section-label">Come Visit Us</p>
+      <h2 class="section-title">Find <em>Cedar Bakery</em></h2>
+    </div>
+    <div class="location-box reveal">
+      <div class="location-address">Community 3, Tema<br>Greater Accra Region, Ghana</div>
+      <p class="location-detail">
+        We're right here in the heart of Community 3 — your go-to spot for fresh bread and clean water.<br>
+        Pop in any day and let the smell of warm bread welcome you.
+      </p>
+      <div class="location-chips">
+        <div class="chip">🕐 Open Daily</div>
+        <div class="chip">🍞 Fresh Bread</div>
+        <div class="chip">💧 Water Available</div>
+        <div class="chip">🏘️ Comm. 3, Tema</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-header reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Call or <em>Email Us</em></h2>
+      <p>We'd love to hear from you — reach out any time</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-card-label">📞 Phone Numbers</div>
+        <div class="contact-numbers">
+          <a href="tel:+233537519551" class="contact-link">
+            <div class="contact-link-icon">📱</div>
+            0537 519 551
+          </a>
+          <a href="tel:+233203193165" class="contact-link">
+            <div class="contact-link-icon">📱</div>
+            0203 193 165
+          </a>
+          <a href="tel:+233208767173" class="contact-link">
+            <div class="contact-link-icon">📱</div>
+            0208 767 173
+          </a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-label">✉️ Email Address</div>
+        <div class="contact-numbers">
+          <a href="mailto:cecilkrakow@gmail.com" class="contact-link contact-email-link">
+            <div class="contact-link-icon">✉️</div>
+            cecilkrakow@gmail.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cedar Bakery</div>
+  <p class="footer-tagline">Community 3, Tema · Ghana</p>
+  <div class="footer-divider"></div>
+  <p>Fresh breads baked daily &amp; pure water — all under one roof.<br>Your neighbourhood bakery with heart. ❤️</p>
+  <div class="footer-divider"></div>
+  <p style="font-size:0.75rem; opacity:0.4;">© 2026 Cedar Bakery. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger bread cards
+  document.querySelectorAll('.bread-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.08}s`;
+  });
+</script>
+</body>
+</html>
